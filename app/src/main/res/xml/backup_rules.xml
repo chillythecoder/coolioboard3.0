@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Imported sound files can be large and are already safe to lose on reinstall
+   (the user can re-import them), so only settings/preferences are backed up.
+-->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="file" path="sounds/" />
+    <exclude domain="file" path="library.json" />
+</full-backup-content>

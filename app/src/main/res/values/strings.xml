@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Coolio Board</string>
+
+    <!-- Top bar -->
+    <string name="action_import">Import sound</string>
+    <string name="action_stop_all">Stop all</string>
+    <string name="action_settings">Settings</string>
+    <string name="search_hint">Search sounds</string>
+
+    <!-- Audio status -->
+    <string name="status_local_only">Local only</string>
+    <string name="status_shared_voice_chat">Shared voice chat</string>
+    <string name="status_shared_blocked">Shared unavailable</string>
+    <string name="status_awaiting_verification">Unverified \u2014 run test</string>
+    <string name="status_detail_local">Only you can hear sounds through your headset speakers.</string>
+    <string name="status_detail_shared">Sounds are mixed into your outgoing microphone audio.</string>
+    <string name="status_detail_blocked_root">Enable the experimental Root Audio Bridge in Settings to attempt shared playback.</string>
+    <string name="status_detail_blocked_platform">Horizon OS does not expose a non-root way to inject audio into another app\'s microphone capture on this device.</string>
+
+    <!-- Empty / library states -->
+    <string name="empty_library_title">No sounds yet</string>
+    <string name="empty_library_body">Import an MP3 or WAV file to create your first button.</string>
+    <string name="empty_search_title">No matches</string>
+    <string name="empty_search_body">No sound names match your search.</string>
+
+    <!-- Import -->
+    <string name="import_picker_title">Choose MP3 or WAV files</string>
+    <string name="import_progress">Importing %1$d of %2$d\u2026</string>
+    <string name="import_done_one">Imported \"%1$s\"</string>
+    <string name="import_done_many">Imported %1$d sounds</string>
+    <string name="import_error_unsupported">\"%1$s\" is not a readable MP3 or WAV file.</string>
+    <string name="import_error_unreadable">\"%1$s\" could not be read from storage.</string>
+    <string name="import_error_duplicate_name">A sound named \"%1$s\" already exists; imported as \"%2$s\".</string>
+
+    <!-- Sound card -->
+    <string name="sound_playing">Playing</string>
+    <string name="sound_options">Sound options</string>
+    <string name="cd_sound_button">Play %1$s</string>
+
+    <!-- Sound options dialog -->
+    <string name="options_title">%1$s</string>
+    <string name="options_rename">Rename</string>
+    <string name="options_rename_hint">Sound name</string>
+    <string name="options_volume">Sound volume</string>
+    <string name="options_replay">Replay</string>
+    <string name="options_delete">Delete sound</string>
+    <string name="options_delete_confirm_title">Delete \"%1$s\"?</string>
+    <string name="options_delete_confirm_body">This removes the button and the copied audio file. This can\'t be undone.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="rename_error_empty">Enter a name.</string>
+    <string name="rename_error_duplicate">Another sound already has that name.</string>
+
+    <!-- Sorting -->
+    <string name="sort_name_az">Name A\u2013Z</string>
+    <string name="sort_name_za">Name Z\u2013A</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_master_volume">Master volume</string>
+    <string name="settings_overlap">Allow sounds to overlap</string>
+    <string name="settings_overlap_detail">On: multiple sounds can play at once. Off: starting a sound stops any other sound that is playing.</string>
+    <string name="settings_audio_mode_section">Shared audio</string>
+    <string name="settings_audio_mode_local">Local only (always available)</string>
+    <string name="settings_audio_mode_root">Experimental: Root Audio Bridge</string>
+    <string name="settings_audio_mode_root_detail_available">Root detected. This attempts to mix sound playback into your microphone\'s outgoing audio using Android\'s standard remote-submix audio path. It is not guaranteed to work with every game; see Root &amp; Shared Audio below.</string>
+    <string name="settings_audio_mode_root_detail_unavailable">Not available. No root access was found on this device. Coolio Board does not root devices and includes no exploit code; see Root &amp; Shared Audio for what this would require.</string>
+    <string name="settings_root_section">Root &amp; shared audio</string>
+    <string name="settings_root_learn_more">What does this do?</string>
+    <string name="settings_root_enable">Enable Root Audio Bridge</string>
+    <string name="settings_root_disable">Disable &amp; undo changes</string>
+    <string name="settings_root_status_off">Off</string>
+    <string name="settings_root_status_on">On</string>
+    <string name="settings_root_run_test">Run two-player shared-audio test</string>
+    <string name="verification_status_format">Marked shared voice chat as working for \"%1$s\" on %2$s. This is your own confirmation, not a platform guarantee \u2014 other games or OS versions may behave differently.</string>
+    <string name="settings_about_version">Version %1$s</string>
+
+    <!-- Root explanation dialog -->
+    <string name="root_dialog_title">Enable Root Audio Bridge?</string>
+    <string name="root_dialog_body">
+        Coolio Board does not root your headset and does not contain any exploit
+        code. This option only runs if a root manager (Magisk, KernelSU, SukiSU
+        Nova, etc.) that you installed yourself has already granted root
+        access.\n\n
+        If you continue, Coolio Board will ask your root manager to run this
+        exact command:\n\u2022 pm grant %1$s android.permission.CAPTURE_AUDIO_OUTPUT\n\n
+        The attempt and its result are logged either way. Many devices will
+        refuse this command because CAPTURE_AUDIO_OUTPUT is a signature-level
+        permission \u2014 if that happens, Coolio Board reports the failure
+        instead of claiming success. You can turn this off at any time from
+        Settings, which reverses the logged change. This does not install a
+        virtual microphone and is not guaranteed to work with every game \u2014
+        see Root &amp; Shared Audio in the project\'s docs/ROOT.md for exactly
+        what is and isn\'t possible.
+    </string>
+    <string name="root_dialog_allow">Allow</string>
+    <string name="root_dialog_deny">Not now</string>
+    <string name="root_not_found_title">No root access found</string>
+    <string name="root_not_found_body">Coolio Board checked for a root manager (su) and did not find one. Coolio Board cannot and will not root your headset for you \u2014 see docs/ROOT.md in the project repository for why, and what this feature can and can\'t do even with root.</string>
+    <string name="root_grant_failed_title">Root Audio Bridge could not start</string>
+    <string name="root_grant_failed_body">Your root manager denied the request, or the permission grant failed. No changes were made. Shared audio has been kept at Local only.</string>
+    <string name="root_disabled_toast">Root Audio Bridge disabled. All logged changes were reverted.</string>
+
+    <!-- Two-player verification test -->
+    <string name="test_dialog_title">Shared-audio test</string>
+    <string name="test_dialog_body">
+        Coolio Board will play a short test sound using the routing it would
+        normally use. Join a voice chat with a second player first, have them
+        listen, then come back and answer honestly below. Local playback on
+        your own headset does not count \u2014 only answer yes if the other
+        player told you they heard it.
+    </string>
+    <string name="test_dialog_play_again">Play test sound again</string>
+    <string name="test_dialog_game_hint">Which game or app did you test in?</string>
+    <string name="test_dialog_they_heard_it">They heard it</string>
+    <string name="test_dialog_they_did_not">They did not hear it</string>
+    <string name="test_not_heard_toast">Kept at Local only. See docs/SHARED_AUDIO.md for why this often can\'t work yet.</string>
+    <string name="test_game_name_required">Enter which game or app you tested, so the record is useful later.</string>
+
+    <!-- Misc -->
+    <string name="unknown_sound_name">Untitled sound</string>
+</resources>

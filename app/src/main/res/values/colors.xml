@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base surfaces -->
+    <color name="background">#0D1117</color>
+    <color name="surface">#161B22</color>
+    <color name="surface_elevated">#1E2530</color>
+    <color name="surface_pressed">#273041</color>
+    <color name="outline">#2A3240</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#AEB8C4</color>
+    <color name="text_disabled">#6B7482</color>
+
+    <!-- Light-blue accent family -->
+    <color name="accent">#53C3F0</color>
+    <color name="accent_bright">#8FDDFF</color>
+    <color name="accent_dim">#2E6E8C</color>
+    <color name="accent_focus_ring">#BDEBFF</color>
+
+    <!-- Status -->
+    <color name="status_local">#AEB8C4</color>
+    <color name="status_shared">#53C3F0</color>
+    <color name="status_blocked">#E2A33D</color>
+    <color name="status_playing">#6FE3A6</color>
+    <color name="status_error">#F0685C</color>
+
+    <!-- Destructive -->
+    <color name="danger">#F0685C</color>
+    <color name="danger_pressed">#C44F45</color>
+
+    <color name="transparent">#00000000</color>
+</resources>

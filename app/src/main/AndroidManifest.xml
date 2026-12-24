@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Coolio Board is fully offline and reads sound files through the system
+        file picker (Storage Access Framework), so no storage or network
+        permission is requested.
+
+        CAPTURE_AUDIO_OUTPUT is a signature|privileged Android permission that
+        a normal sideloaded app can never be granted on a stock, non-rooted
+        headset. It is declared here only because the optional, user-enabled
+        Root Audio Bridge (see docs/ROOT.md) attempts to use the platform's
+        standard "remote submix" capture path once the device already has
+        root. Without root the permission simply stays ungranted and every
+        code path that touches it is skipped; see SharedAudioManager.
+    -->
+    <uses-permission
+        android:name="android.permission.CAPTURE_AUDIO_OUTPUT"
+        tools:ignore="ProtectedPermissions" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:name=".CoolioBoardApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.CoolioBoard"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true"
+        android:banner="@mipmap/ic_launcher"
+        tools:targetApi="34">
+
+        <!-- Declares the headsets this build targets. Horizon OS reads this
+             metadata for store listings; it is harmless on sideloaded builds. -->
+        <meta-data
+            android:name="com.oculus.supportedDevices"
+            android:value="quest2|quest3|quest3s" />
+        <meta-data
+            android:name="com.oculus.intent.category.VR"
+            android:value="vr_only" />
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:screenOrientation="userLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:resizeableActivity="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="com.oculus.intent.category.VR" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

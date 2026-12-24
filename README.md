@@ -1,4 +1,4 @@
-# Coolio Board 2.0
+# Coolio Board 3.0
 
 A standalone soundboard for Meta Quest 3, Quest 3S, and (where the OS
 supports it) Quest 2. Import your own MP3/WAV clips, build a grid of
